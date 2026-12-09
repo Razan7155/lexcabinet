@@ -1,0 +1,12 @@
+# SERVEUR APPLICATIF (machine n°2). DB_HOST doit contenir l'IP/nom du serveur de base de données.
+# Utilisation : cp .env.example .env && docker compose -f docker-compose.app.yml up -d --build
+# L'application est ensuite joignable depuis le réseau : http://<ip-du-serveur>:${APP_PORT}
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports: ["${APP_PORT:-8080}:80"]   # écoute sur toutes les interfaces, pas seulement localhost
+    volumes: [app_storage:/var/www/html/storage/app]
+volumes:
+  app_storage:
