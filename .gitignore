@@ -5,3 +5,7 @@
 /src/storage/logs/*.log
 .DS_Store
 Thumbs.db
+test-result.txt
+backup.sql
+*.sql
+*.zip
