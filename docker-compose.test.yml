@@ -1,0 +1,31 @@
+# Lance la suite de tests (PHPUnit) sur une base MySQL jetable, sans toucher à la base réelle.
+# Utilisation :  docker compose -f docker-compose.test.yml up --build --abort-on-container-exit --exit-code-from tests
+services:
+  db-test:
+    image: mysql:8.4
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MYSQL_ROOT_PASSWORD: test
+      MYSQL_DATABASE: lexcabinet_test
+    tmpfs: [/var/lib/mysql]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -ptest --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  tests:
+    build: .
+    depends_on:
+      db-test: { condition: service_healthy }
+    environment:
+      DB_HOST: db-test
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: test
+      DB_CONNECTION: mysql
+      DB_DATABASE: lexcabinet_test
+      APP_ENV: testing
+      SESSION_DRIVER: array
+      CACHE_STORE: array
+    # L'image de production n'embarque pas PHPUnit (composer install --no-dev) : on installe les dépendances de dev ici.
+    entrypoint: ["sh", "-c", "composer install --no-interaction --quiet && php artisan test"]

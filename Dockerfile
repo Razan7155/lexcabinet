@@ -4,8 +4,9 @@ FROM php:8.4-apache
 
 ARG LARAVEL_VERSION="^13.0"
 
-RUN apt-get update && apt-get install -y --no-install-recommends git unzip curl libzip-dev libicu-dev \
- && docker-php-ext-install pdo_mysql intl zip bcmath opcache \
+RUN apt-get update && apt-get install -y --no-install-recommends git unzip curl libzip-dev libicu-dev libpng-dev libjpeg-dev libfreetype6-dev \
+ && docker-php-ext-configure gd --with-jpeg --with-freetype \
+ && docker-php-ext-install pdo_mysql intl zip bcmath opcache gd \
  && a2enmod rewrite headers \
  && rm -rf /var/lib/apt/lists/*
 
@@ -21,9 +22,12 @@ RUN rm -rf /var/www/html/* \
 # Messages de validation FR/AR/EN (facultatif : le build continue si le paquet n'est pas compatible)
 RUN (composer require laravel-lang/common --no-interaction -W && php artisan lang:add fr ar en) || echo "laravel-lang ignoré"
 
+# Génération des factures en PDF (mPDF : gère le français, l'arabe RTL et l'anglais)
+RUN composer require mpdf/mpdf --no-interaction -W
+
 # Code de l'application (écrase la migration users, routes, modèles, vues, traductions…)
 COPY src/ /var/www/html/
-RUN rm -f database/factories/UserFactory.php \
+RUN rm -f database/factories/UserFactory.php tests/Feature/ExampleTest.php \
  && composer install --no-dev --optimize-autoloader --no-interaction \
  && rm -f .env \
  && sed -i 's#/var/www/html#/var/www/html/public#g' /etc/apache2/sites-available/000-default.conf \

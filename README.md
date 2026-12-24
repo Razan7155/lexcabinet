@@ -42,6 +42,13 @@ docker compose up -d --build        # http://localhost:8080
 Comptes de démonstration (mot de passe `Password123`) : `admin@`, `associe@`, `avocat@`, `assistant@`, `stagiaire@`, `secretariat@`, `client@lexcabinet.test`.
 Ne jamais activer `SEED_DEMO` en production.
 
+## Tests
+Suite PHPUnit (`src/tests/`) : génération du PDF de facture (accès par rôle, langues FR/AR/EN, feuille de style) et barre de recherche (résultats par rôle et par droits).
+Les migrations étant écrites pour MySQL, les tests tournent sur une base MySQL jetable dédiée (`lexcabinet_test`), jamais sur la base réelle :
+```bash
+docker compose -f docker-compose.test.yml up --build --abort-on-container-exit --exit-code-from tests
+```
+
 ## Exploitation
 - Journaux / lien « mot de passe oublié » (si `MAIL_MAILER=log`) : `docker compose logs -f app`
 - Mise à jour : `git pull && docker compose -f docker-compose.app.yml up -d --build` (les migrations sont rejouées).
