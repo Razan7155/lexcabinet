@@ -510,5 +510,11 @@
  "Désignation": "Description",
  "Facturé à": "Billed to",
  "Émetteur": "Issuer",
- "Montant TVA": "VAT amount"
+ "Montant TVA": "VAT amount",
+    "Cette facture ne peut pas être encaissée.": "This invoice cannot be paid.",
+    "Le montant ne peut pas être inférieur aux règlements enregistrés.": "The amount cannot be lower than the recorded payments.",
+    "Profil mis à jour : :name": "Profile updated: :name",
+    "Document partagé : :nom": "Document shared: :nom",
+    "Partage retiré : :nom": "Sharing removed: :nom",
+    "Retirer ce collaborateur ?": "Remove this collaborator?"
 }

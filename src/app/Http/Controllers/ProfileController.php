@@ -29,7 +29,7 @@ class ProfileController extends Controller
         if (!empty($d['password'])) { $fields['password'] = $d['password']; $fields['must_change_password'] = false; }
         $u->update($fields);
         $u->clientProfile?->update(collect($fields)->only('email', 'telephone', 'adresse', 'ville')->all());
-        \App\Models\ActivityLog::record('Profil mis à jour : ' . $u->nom_complet);
+        \App\Models\ActivityLog::record('Profil mis à jour : :name', ['name' => $u->nom_complet]);
         session(['locale' => $u->locale]);
         return redirect()->route('profile.show')->with('success', __('Profil mis à jour.'));
     }
