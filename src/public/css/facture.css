@@ -1,0 +1,57 @@
+/* LexCabinet — feuille de style du document « Facture » (PDF mPDF et aperçu HTML).
+   Volontairement simple : tableaux, classes, aucune règle @media / @page / flex / grid / variables CSS
+   (non fiables dans le moteur PDF). Charte : bleu marine #0F2342 et or #D5B36A. */
+body { font-family: 'DejaVu Sans', 'Inter', 'Segoe UI', Arial, sans-serif; font-size: 9.5pt; color: #1A1D24; line-height: 1.45; margin: 0; }
+body.rtl { direction: rtl; }
+table { width: 100%; border-collapse: collapse; }
+td, th { vertical-align: top; }
+.start { text-align: left; } .end { text-align: right; }
+body.rtl .start { text-align: right; } body.rtl .end { text-align: left; }
+.muted { color: #4B5563; } .sm { font-size: 8.5pt; } .b { font-weight: bold; }
+
+/* En-tête : identité du cabinet + titre */
+table.entete { border-bottom: 2px solid #D5B36A; margin-bottom: 18px; }
+table.entete td { padding-bottom: 10px; }
+.cabinet-nom { font-size: 19pt; color: #0F2342; font-weight: bold; }
+.cabinet-info { font-size: 8.5pt; color: #4B5563; margin-top: 3px; }
+.titre { font-size: 22pt; color: #A68438; font-weight: bold; text-transform: uppercase; }
+.numero { font-size: 11pt; color: #0F2342; font-weight: bold; margin-top: 2px; }
+.statut { font-size: 8.5pt; font-weight: bold; text-transform: uppercase; color: #A68438; margin-top: 6px; }
+.statut.payee { color: #16A34A; } .statut.en_retard { color: #c0392b; } .statut.annulee { color: #6B7280; }
+
+/* Blocs émetteur / client */
+td.bloc { background-color: #F6EFE0; border: 1px solid #E2D2A5; padding: 9px 12px; }
+.bloc h4 { margin: 0 0 4px 0; font-size: 8pt; color: #A68438; text-transform: uppercase; }
+.bloc .nom { font-size: 11pt; font-weight: bold; color: #0F2342; }
+td.espace { width: 4%; }
+
+/* Références */
+table.refs { margin-top: 16px; margin-bottom: 14px; border: 1px solid #E2E6EC; }
+table.refs td { padding: 6px 10px; width: 25%; border-right: 1px solid #E2E6EC; }
+body.rtl table.refs td { border-right: 0; border-left: 1px solid #E2E6EC; }
+table.refs td.dernier { border-right: 0; border-left: 0; }
+.lbl { font-size: 7.5pt; color: #6B7280; text-transform: uppercase; }
+.val { font-weight: bold; color: #0F2342; }
+
+/* Lignes de facturation */
+table.lignes th { background-color: #0F2342; color: #FFFFFF; font-size: 8.5pt; font-weight: bold; padding: 7px 9px; }
+table.lignes td { padding: 9px; border-bottom: 1px solid #E2E6EC; }
+.desc { font-weight: bold; color: #1A1D24; } .desc-sub { font-size: 8.5pt; color: #4B5563; }
+
+/* Totaux */
+table.totaux td { padding: 5px 9px; border-bottom: 1px solid #E2E6EC; }
+table.totaux tr.ttc td { background-color: #F3EAD3; font-weight: bold; font-size: 11pt; color: #0F2342; border-top: 2px solid #D5B36A; }
+table.totaux tr.regle td { color: #16A34A; }
+table.totaux tr.reste td { font-weight: bold; font-size: 11pt; color: #c0392b; }
+table.totaux tr.solde td { color: #16A34A; }
+
+/* Règlements */
+h3.section { font-size: 10.5pt; color: #0F2342; border-bottom: 1px solid #D5B36A; padding-bottom: 3px; margin-top: 20px; margin-bottom: 6px; }
+table.reglements th { background-color: #F3F4F6; color: #4B5563; font-size: 8pt; padding: 5px 8px; }
+table.reglements td { padding: 5px 8px; border-bottom: 1px solid #E2E6EC; font-size: 8.5pt; }
+body.rtl th.start, body.rtl td.start { text-align: right; }
+th.start { text-align: left; } th.end { text-align: right; } body.rtl th.end { text-align: left; }
+
+/* Mentions + pied de page */
+.mentions { margin-top: 22px; font-size: 8pt; color: #6B7280; border-top: 1px solid #E2E6EC; padding-top: 6px; }
+.pied { text-align: center; font-size: 7.5pt; color: #9CA3AF; border-top: 1px solid #E2E6EC; padding-top: 4px; }
