@@ -53,7 +53,7 @@ class User extends Authenticatable
             return true;
         }
         if ($this->isAdmin()) return str_ends_with($perm, '.view') && $perm !== 'documents.view';
-        if ($this->isStagiaire()) return str_ends_with($perm, '.view');
+        if ($this->isStagiaire()) return str_ends_with($perm, '.view') && !str_starts_with($perm, 'factures.');
         if ($this->isSecretariat()) return in_array($perm, ['audiences.manage', 'audiences.view'], true);
         if ($this->isComptable()) return in_array($perm, ['factures.manage', 'factures.view'], true);
         if (!$this->isAssistant()) return false;
@@ -97,7 +97,7 @@ class User extends Authenticatable
     /** Fiche client à utiliser pour l'espace personnel : la sienne (titulaire), ou à défaut celle d'un client pour lequel il est mandataire. */
     public function effectiveClientProfile(): ?Client
     {
-        return $this->clientProfile ?? $this->mandataireClients()->first();
+        return $this->clientProfile ?? $this->mandataireClients()->where('clients.is_active', true)->first();
     }
 
     public function isMandataire(): bool

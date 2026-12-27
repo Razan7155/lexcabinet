@@ -510,5 +510,11 @@
  "Désignation": "البيان",
  "Facturé à": "الفاتورة موجهة إلى",
  "Émetteur": "المُصدِر",
- "Montant TVA": "مبلغ الضريبة على القيمة المضافة"
+ "Montant TVA": "مبلغ الضريبة على القيمة المضافة",
+    "Cette facture ne peut pas être encaissée.": "لا يمكن تحصيل هذه الفاتورة.",
+    "Le montant ne peut pas être inférieur aux règlements enregistrés.": "لا يمكن أن يقل المبلغ عن الأداءات المسجلة.",
+    "Profil mis à jour : :name": "تم تحديث الملف الشخصي: :name",
+    "Document partagé : :nom": "تمت مشاركة المستند: :nom",
+    "Partage retiré : :nom": "تم إلغاء مشاركة المستند: :nom",
+    "Retirer ce collaborateur ?": "إزالة هذا المتعاون؟"
 }
